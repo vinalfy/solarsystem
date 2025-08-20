@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solar System Design System - NASA Inspired Space Theme
+All colors MUST be HSL for proper theming.
+*/
+
+@layer base {
+  :root {
+    /* Space Theme Colors */
+    --background: 230 54% 6%;  /* Deep space black #020510 */
+    --foreground: 0 0% 100%;   /* Pure white for text */
+
+    --card: 230 40% 8%;        /* Slightly lighter space background */
+    --card-foreground: 0 0% 95%; /* Light grey text */
+
+    --popover: 230 40% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Electric Blue Primary */
+    --primary: 195 100% 50%;   /* Electric blue #00B4FF */
+    --primary-foreground: 230 54% 6%;
+
+    /* Cosmic Secondary */
+    --secondary: 230 25% 15%;  /* Dark cosmic grey */
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 230 15% 12%;
+    --muted-foreground: 0 0% 70%;
+
+    /* Cyan Accent */
+    --accent: 180 100% 50%;    /* Vibrant cyan #00FFFF */
+    --accent-foreground: 230 54% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 230 20% 20%;
+    --input: 230 20% 15%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Solar System Specific Colors */
+    --sun-glow: 45 100% 55%;         /* Golden yellow for sun */
+    --mercury-color: 30 20% 60%;     /* Grey-brown */
+    --venus-color: 50 60% 75%;       /* Yellowish-white */
+    --earth-color: 210 80% 45%;      /* Blue */
+    --mars-color: 15 70% 45%;        /* Rusty red */
+    --jupiter-color: 30 40% 55%;     /* Tan with bands */
+    --saturn-color: 45 30% 70%;      /* Golden tan */
+    --uranus-color: 195 60% 70%;     /* Ice blue */
+    --neptune-color: 220 80% 60%;    /* Deep blue */
+
+    /* Orbital lines */
+    --orbit-line: 0 0% 100%;         /* Semi-transparent white */
+    
+    /* Gradients */
+    --gradient-nebula: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-space: radial-gradient(circle at center, hsl(230 40% 8%), hsl(var(--background)));
+    --gradient-sun: radial-gradient(circle, hsl(var(--sun-glow)), hsl(45 100% 45%));
+    
+    /* Shadows & Glows */
+    --glow-primary: 0 0 30px hsl(var(--primary) / 0.5);
+    --glow-sun: 0 0 100px hsl(var(--sun-glow) / 0.4);
+    --shadow-panel: 0 25px 50px -12px hsl(0 0% 0% / 0.6);
+
+    /* Animations */
+    --transition-cosmic: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-orbit: transform 0.2s ease-out;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Dark mode inherits the same space theme - we're always in space! */
+  .dark {
+    --background: 230 54% 6%;
+    --foreground: 0 0% 100%;
+    --card: 230 40% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 230 40% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 230 54% 6%;
+    --secondary: 230 25% 15%;
+    --secondary-foreground: 0 0% 80%;
+    --muted: 230 15% 12%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 180 100% 50%;
+    --accent-foreground: 230 54% 6%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 20% 20%;
+    --input: 230 20% 15%;
+    --ring: 195 100% 50%;
+    --sidebar-background: 230 40% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 230 54% 6%;
+    --sidebar-accent: 230 25% 15%;
+    --sidebar-accent-foreground: 0 0% 80%;
+    --sidebar-border: 230 20% 20%;
+    --sidebar-ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.15), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.1), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.08), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.1), transparent),
+      radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.12), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    overflow-x: hidden;
+  }
+}
+
+/* Solar System Animations */
+@layer utilities {
+  .solar-glow {
+    filter: drop-shadow(var(--glow-sun));
+  }
+  
+  .planet-glow {
+    filter: drop-shadow(var(--glow-primary));
+  }
+  
+  .orbit-line {
+    stroke: hsl(var(--orbit-line) / 0.3);
+    stroke-width: 1;
+    fill: none;
+  }
+  
+  .star-field::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.15), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.1), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.08), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    pointer-events: none;
+  }
+  
+  @keyframes solar-pulse {
+    0%, 100% { 
+      filter: drop-shadow(0 0 60px hsl(var(--sun-glow) / 0.4));
+      transform: scale(1);
+    }
+    50% { 
+      filter: drop-shadow(0 0 100px hsl(var(--sun-glow) / 0.6));
+      transform: scale(1.02);
+    }
+  }
+  
+  @keyframes planet-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      transform: translateX(100%) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+  
+  @keyframes slide-out {
+    from {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100%) scale(0.9);
+    }
+  }
+  
+  .animate-solar-pulse {
+    animation: solar-pulse 4s ease-in-out infinite;
+  }
+  
+  .animate-float-in {
+    animation: float-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .animate-slide-out {
+    animation: slide-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
